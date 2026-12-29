@@ -1,0 +1,20 @@
+name = "two-layers"
+main = "worker/index.js"
+compatibility_date = "2026-12-29"
+
+[assets]
+directory = "./src"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+# Safety-first default: code rooms work, public matching is enabled by admin after testing.
+PUBLIC_MATCHING = "false"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "GameHub"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameHub"]

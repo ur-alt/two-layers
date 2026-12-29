@@ -1,0 +1,16 @@
+{
+  "name": "two-layers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check worker/index.js && node --check worker/hub.js && node --check worker/protocol.js",
+    "test:runtime": "wrangler deploy --dry-run --outdir .wrangler/smoke && node tests/runtime-smoke.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0",
+    "miniflare": "5.20261217.1"
+  }
+}
